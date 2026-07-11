@@ -1,0 +1,2094 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="薛睿翾视觉设计作品集 HTML 单张浏览版，适合快速投递与面试预览。"
+    />
+    <title>薛睿翾 Portfolio - HTML View</title>
+    <style>
+      :root {
+        --bg: #020205;
+        --panel: rgba(8, 9, 18, 0.78);
+        --panel-solid: #070813;
+        --ink: #f5f7ff;
+        --muted: rgba(245, 247, 255, 0.58);
+        --soft: rgba(245, 247, 255, 0.1);
+        --line: rgba(245, 247, 255, 0.16);
+        --accent: #0718ff;
+        --accent-soft: rgba(7, 24, 255, 0.28);
+        --topbar: 72px;
+        --radius: 8px;
+        --shadow: 0 28px 90px rgba(0, 0, 0, 0.58);
+        --font-cn: "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", system-ui,
+          sans-serif;
+        --font-en: Inter, "Helvetica Neue", Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: var(--bg);
+        color: var(--ink);
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        background:
+          linear-gradient(90deg, rgba(7, 24, 255, 0.14), transparent 24%, transparent 74%, rgba(7, 24, 255, 0.08)),
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+          #020205;
+        background-size: auto, 80px 80px, 80px 80px, auto;
+        font-family: var(--font-cn);
+        letter-spacing: 0;
+      }
+
+      body.no-scroll {
+        overflow: hidden;
+      }
+
+      button,
+      a {
+        font: inherit;
+      }
+
+      button {
+        border: 0;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      .scroll-progress {
+        position: fixed;
+        inset: 0 auto auto 0;
+        z-index: 80;
+        width: 100%;
+        height: 3px;
+        pointer-events: none;
+        background: transparent;
+      }
+
+      .scroll-progress span {
+        display: block;
+        width: 0%;
+        height: 100%;
+        background: var(--accent);
+        box-shadow: 0 0 24px var(--accent);
+        transition: width 120ms linear;
+      }
+
+      .topbar {
+        position: fixed;
+        top: 18px;
+        left: 50%;
+        z-index: 70;
+        display: grid;
+        grid-template-columns: minmax(180px, 0.86fr) minmax(240px, 1.2fr) auto;
+        gap: 16px;
+        align-items: center;
+        width: min(1320px, calc(100vw - 36px));
+        min-height: var(--topbar);
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(2, 2, 8, 0.68);
+        box-shadow: 0 20px 70px rgba(0, 0, 0, 0.44);
+        backdrop-filter: blur(18px);
+        transform: translateX(-50%);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding-left: 8px;
+      }
+
+      .brand-mark {
+        display: grid;
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.26);
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 26px var(--accent-soft);
+        color: white;
+        font-family: var(--font-en);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .brand-text {
+        min-width: 0;
+      }
+
+      .brand-title {
+        margin: 0;
+        overflow: hidden;
+        font-family: var(--font-en);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-overflow: ellipsis;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      .brand-subtitle {
+        margin: 3px 0 0;
+        overflow: hidden;
+        color: var(--muted);
+        font-size: 12px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .status {
+        min-width: 0;
+        padding: 0 18px;
+        border-inline: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .status-kicker {
+        margin: 0 0 4px;
+        color: var(--muted);
+        font-family: var(--font-en);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .status-title {
+        margin: 0;
+        overflow: hidden;
+        font-size: 14px;
+        font-weight: 650;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .tools {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+        min-width: max-content;
+      }
+
+      .tool-btn,
+      .download-btn,
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.84);
+        font-family: var(--font-en);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        transition:
+          border-color 160ms ease,
+          background 160ms ease,
+          color 160ms ease,
+          transform 160ms ease;
+      }
+
+      .tool-btn,
+      .download-btn {
+        padding: 0 15px;
+      }
+
+      .icon-btn {
+        width: 42px;
+      }
+
+      .tool-btn:hover,
+      .download-btn:hover,
+      .icon-btn:hover,
+      .tool-btn.is-active {
+        border-color: color-mix(in srgb, var(--accent) 76%, white);
+        background: var(--accent);
+        color: white;
+        transform: translateY(-1px);
+      }
+
+      .viewer {
+        position: relative;
+        padding: calc(var(--topbar) + 32px) 0 78px;
+      }
+
+      #pageMount {
+        display: grid;
+        gap: clamp(10px, 1.2vw, 18px);
+      }
+
+      .intro-sheet {
+        display: grid;
+        min-height: 90svh;
+        padding: 72px clamp(18px, 5vw, 80px) 44px;
+        place-items: center;
+      }
+
+      .intro-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: end;
+        width: min(1320px, calc(100vw - 36px));
+      }
+
+      .intro-copy {
+        transform: translateY(18px);
+        animation: enterUp 620ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+      }
+
+      .intro-eyebrow {
+        margin: 0 0 22px;
+        color: var(--muted);
+        font-family: var(--font-en);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .intro-title {
+        margin: 0;
+        font-family: var(--font-en);
+        font-size: clamp(44px, 8vw, 116px);
+        font-weight: 860;
+        line-height: 0.88;
+        text-transform: uppercase;
+      }
+
+      .intro-name {
+        display: block;
+        margin-top: 18px;
+        font-family: var(--font-cn);
+        font-size: clamp(24px, 3.2vw, 48px);
+        font-weight: 700;
+        line-height: 1.1;
+      }
+
+      .intro-desc {
+        max-width: 560px;
+        margin: 30px 0 0;
+        color: rgba(245, 247, 255, 0.74);
+        font-size: 16px;
+        line-height: 1.9;
+      }
+
+      .intro-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 34px;
+      }
+
+      .primary-btn,
+      .ghost-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 18px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 750;
+        transition:
+          transform 160ms ease,
+          background 160ms ease,
+          border-color 160ms ease;
+      }
+
+      .primary-btn {
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: white;
+        box-shadow: 0 0 32px var(--accent-soft);
+      }
+
+      .ghost-btn {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.05);
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .primary-btn:hover,
+      .ghost-btn:hover {
+        transform: translateY(-2px);
+      }
+
+      .intro-preview {
+        position: relative;
+        display: grid;
+        gap: 14px;
+        transform: translateY(22px);
+        animation: enterUp 720ms 120ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        opacity: 0;
+      }
+
+      .preview-frame {
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: var(--radius);
+        background: #07070d;
+        box-shadow: var(--shadow);
+      }
+
+      .preview-frame img {
+        display: block;
+        width: 100%;
+      }
+
+      .preview-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 18px;
+        color: var(--muted);
+        font-family: var(--font-en);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .sheet {
+        position: relative;
+        display: grid;
+        min-height: auto;
+        padding: clamp(8px, 1.3vw, 18px) clamp(16px, 5vw, 88px);
+        scroll-margin-top: 96px;
+        scroll-snap-align: start;
+      }
+
+      .page-shell {
+        position: relative;
+        align-self: center;
+        justify-self: center;
+        width: min(1680px, 100%);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: var(--radius);
+        background: #050508;
+        box-shadow: var(--shadow);
+        outline: 1px solid rgba(255, 255, 255, 0.04);
+        transform: translateY(0) scale(1);
+        opacity: 1;
+        transition:
+          transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          opacity 420ms ease,
+          border-color 180ms ease,
+          box-shadow 180ms ease;
+      }
+
+      .sheet.is-visible .page-shell {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+
+      .page-shell::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          rgba(255, 255, 255, 0.04) 50%,
+          rgba(255, 255, 255, 0) 50%
+        );
+        background-size: 100% 4px;
+        mix-blend-mode: overlay;
+        opacity: 0.14;
+      }
+
+      .page-shell:hover {
+        border-color: color-mix(in srgb, var(--accent) 70%, white);
+        box-shadow:
+          0 34px 110px rgba(0, 0, 0, 0.62),
+          0 0 42px var(--accent-soft);
+      }
+
+      .pdf-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        user-select: none;
+      }
+
+      .page-badge {
+        position: absolute;
+        top: 14px;
+        left: 14px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 34px;
+        padding: 0 12px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.58);
+        color: rgba(255, 255, 255, 0.82);
+        font-family: var(--font-en);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        backdrop-filter: blur(12px);
+      }
+
+      .open-badge {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        z-index: 3;
+        height: 38px;
+        padding: 0 14px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.62);
+        color: rgba(255, 255, 255, 0.84);
+        font-family: var(--font-en);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+          opacity 160ms ease,
+          transform 160ms ease,
+          background 160ms ease;
+        backdrop-filter: blur(12px);
+      }
+
+      .page-shell:hover .open-badge,
+      .page-shell:focus-within .open-badge {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .open-badge:hover {
+        background: var(--accent);
+      }
+
+      .prototype-sheet {
+        position: relative;
+        display: grid;
+        min-height: auto;
+        padding: clamp(8px, 1.3vw, 18px) clamp(16px, 5vw, 88px);
+        scroll-margin-top: 96px;
+      }
+
+      .prototype-shell {
+        display: grid;
+        grid-template-columns: minmax(280px, 0.58fr) minmax(0, 1.42fr);
+        gap: clamp(18px, 3vw, 44px);
+        align-items: stretch;
+        justify-self: center;
+        width: min(1680px, 100%);
+        overflow: hidden;
+        border: 1px solid color-mix(in srgb, #ff2d2d 72%, white);
+        border-radius: var(--radius);
+        background:
+          radial-gradient(circle at 18% 22%, rgba(255, 45, 45, 0.22), transparent 34%),
+          linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)),
+          #050508;
+        box-shadow:
+          0 34px 110px rgba(0, 0, 0, 0.62),
+          0 0 42px rgba(255, 45, 45, 0.22);
+        padding: clamp(18px, 3vw, 42px);
+      }
+
+      .prototype-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
+      }
+
+      .prototype-kicker {
+        margin: 0 0 18px;
+        color: #ff3434;
+        font-family: var(--font-en);
+        font-size: 12px;
+        font-weight: 850;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .prototype-title {
+        margin: 0;
+        font-size: clamp(30px, 4vw, 64px);
+        font-weight: 900;
+        line-height: 1.06;
+      }
+
+      .prototype-title span {
+        color: #ff3434;
+      }
+
+      .prototype-desc {
+        margin: 22px 0 0;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 15px;
+        line-height: 1.9;
+      }
+
+      .prototype-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 28px;
+      }
+
+      .prototype-note {
+        margin: 18px 0 0;
+        color: rgba(255, 255, 255, 0.46);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      .prototype-frame {
+        overflow: hidden;
+        min-height: 620px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: var(--radius);
+        background: #000;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+      }
+
+      .prototype-frame iframe {
+        display: block;
+        width: 100%;
+        height: min(72vh, 760px);
+        min-height: 620px;
+        border: 0;
+        background: #000;
+      }
+
+      .video-sheet {
+        position: relative;
+        display: grid;
+        min-height: auto;
+        padding: clamp(8px, 1.3vw, 18px) clamp(16px, 5vw, 88px);
+        scroll-margin-top: 96px;
+      }
+
+      .video-shell {
+        display: grid;
+        gap: 18px;
+        justify-self: center;
+        width: min(1680px, 100%);
+        overflow: hidden;
+        border: 1px solid color-mix(in srgb, #19d58c 72%, white);
+        border-radius: var(--radius);
+        background:
+          radial-gradient(circle at 86% 12%, rgba(25, 213, 140, 0.22), transparent 32%),
+          linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)),
+          #050508;
+        box-shadow:
+          0 34px 110px rgba(0, 0, 0, 0.62),
+          0 0 42px rgba(25, 213, 140, 0.22);
+        padding: clamp(16px, 2vw, 28px);
+      }
+
+      .video-shell.is-present {
+        border-color: color-mix(in srgb, #29d9ff 72%, white);
+        background:
+          radial-gradient(circle at 72% 18%, rgba(41, 217, 255, 0.22), transparent 34%),
+          radial-gradient(circle at 42% 68%, rgba(255, 232, 85, 0.14), transparent 30%),
+          linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)),
+          #050508;
+        box-shadow:
+          0 34px 110px rgba(0, 0, 0, 0.62),
+          0 0 42px rgba(41, 217, 255, 0.22);
+      }
+
+      .video-shell.is-cherry {
+        border-color: color-mix(in srgb, #13c767 72%, white);
+        background:
+          radial-gradient(circle at 78% 16%, rgba(19, 199, 103, 0.24), transparent 32%),
+          radial-gradient(circle at 18% 78%, rgba(255, 70, 92, 0.18), transparent 34%),
+          linear-gradient(135deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)),
+          #050508;
+        box-shadow:
+          0 34px 110px rgba(0, 0, 0, 0.62),
+          0 0 42px rgba(19, 199, 103, 0.22);
+      }
+
+      .video-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .video-kicker {
+        margin: 0 0 8px;
+        color: #19d58c;
+        font-family: var(--font-en);
+        font-size: 12px;
+        font-weight: 850;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .video-title {
+        margin: 0;
+        font-size: clamp(24px, 3vw, 44px);
+        font-weight: 900;
+        line-height: 1.12;
+      }
+
+      .video-desc {
+        max-width: 520px;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 13px;
+        line-height: 1.8;
+        text-align: right;
+      }
+
+      .video-player {
+        display: block;
+        width: 100%;
+        max-height: min(76vh, 860px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: var(--radius);
+        background: #000;
+        object-fit: contain;
+      }
+
+      .video-player.is-wide {
+        aspect-ratio: 1920 / 450;
+        max-height: min(48vh, 520px);
+      }
+
+      .sheet-label {
+        position: absolute;
+        top: 50%;
+        left: clamp(18px, 3vw, 44px);
+        display: grid;
+        gap: 8px;
+        max-width: 190px;
+        color: rgba(255, 255, 255, 0.5);
+        font-family: var(--font-en);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        transform: translateY(-50%);
+        pointer-events: none;
+      }
+
+      .sheet-label strong {
+        color: var(--ink);
+        font-family: var(--font-cn);
+        font-size: 13px;
+        letter-spacing: 0;
+        text-transform: none;
+      }
+
+      .project-rail {
+        position: fixed;
+        top: 50%;
+        right: 22px;
+        z-index: 60;
+        display: grid;
+        gap: 10px;
+        transform: translateY(-50%);
+      }
+
+      .rail-btn {
+        position: relative;
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.42);
+        color: rgba(255, 255, 255, 0.6);
+        font-family: var(--font-en);
+        font-size: 10px;
+        font-weight: 850;
+        transition:
+          width 180ms ease,
+          border-color 180ms ease,
+          background 180ms ease,
+          color 180ms ease;
+        backdrop-filter: blur(12px);
+      }
+
+      .rail-btn span {
+        position: absolute;
+        right: 50px;
+        overflow: hidden;
+        width: 0;
+        max-width: 0;
+        color: rgba(255, 255, 255, 0.78);
+        font-family: var(--font-cn);
+        font-size: 12px;
+        font-weight: 700;
+        text-align: right;
+        white-space: nowrap;
+        opacity: 0;
+        transition:
+          max-width 180ms ease,
+          opacity 180ms ease;
+      }
+
+      .rail-btn:hover,
+      .rail-btn.is-active {
+        border-color: color-mix(in srgb, var(--accent) 76%, white);
+        background: var(--accent);
+        color: white;
+      }
+
+      .rail-btn:hover span,
+      .rail-btn.is-active span {
+        width: auto;
+        max-width: 240px;
+        opacity: 1;
+      }
+
+      .bottom-strip {
+        position: fixed;
+        bottom: 14px;
+        left: 50%;
+        z-index: 65;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        width: min(1180px, calc(100vw - 36px));
+        padding: 10px;
+        overflow-x: auto;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        background: rgba(2, 2, 8, 0.72);
+        box-shadow: 0 20px 70px rgba(0, 0, 0, 0.44);
+        transform: translateX(-50%);
+        scrollbar-width: none;
+        backdrop-filter: blur(18px);
+      }
+
+      .bottom-strip::-webkit-scrollbar {
+        display: none;
+      }
+
+      .thumb-btn {
+        position: relative;
+        flex: 0 0 54px;
+        height: 34px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        opacity: 0.54;
+        transition:
+          opacity 160ms ease,
+          border-color 160ms ease,
+          transform 160ms ease;
+      }
+
+      .thumb-btn img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .thumb-btn::after {
+        content: attr(data-page);
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: rgba(0, 0, 0, 0.3);
+        color: white;
+        font-family: var(--font-en);
+        font-size: 10px;
+        font-weight: 800;
+      }
+
+      .thumb-btn:hover,
+      .thumb-btn.is-active {
+        border-color: color-mix(in srgb, var(--accent) 78%, white);
+        opacity: 1;
+        transform: translateY(-2px);
+      }
+
+      .project-drawer,
+      .grid-overlay,
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        visibility: hidden;
+        opacity: 0;
+        transition:
+          opacity 180ms ease,
+          visibility 180ms ease;
+      }
+
+      .project-drawer.is-open,
+      .grid-overlay.is-open,
+      .lightbox.is-open {
+        visibility: visible;
+        opacity: 1;
+      }
+
+      .drawer-backdrop,
+      .overlay-backdrop,
+      .lightbox-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.66);
+        backdrop-filter: blur(14px);
+      }
+
+      .drawer-panel {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        bottom: 18px;
+        display: flex;
+        flex-direction: column;
+        width: min(520px, calc(100vw - 36px));
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(8, 9, 18, 0.94);
+        box-shadow: var(--shadow);
+      }
+
+      .panel-head,
+      .overlay-head,
+      .lightbox-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .panel-title,
+      .overlay-title,
+      .lightbox-title {
+        margin: 0;
+        font-family: var(--font-en);
+        font-size: 13px;
+        font-weight: 850;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .project-list {
+        display: grid;
+        gap: 10px;
+        padding: 14px;
+        overflow: auto;
+      }
+
+      .project-jump {
+        display: grid;
+        grid-template-columns: 54px 1fr;
+        gap: 14px;
+        align-items: center;
+        padding: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.04);
+        text-align: left;
+        transition:
+          border-color 160ms ease,
+          background 160ms ease,
+          transform 160ms ease;
+      }
+
+      .project-jump:hover,
+      .project-jump.is-active {
+        border-color: color-mix(in srgb, var(--accent) 72%, white);
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-1px);
+      }
+
+      .project-jump-num {
+        display: grid;
+        height: 54px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--accent);
+        color: white;
+        font-family: var(--font-en);
+        font-size: 12px;
+        font-weight: 850;
+      }
+
+      .project-jump-title {
+        margin: 0 0 4px;
+        font-size: 15px;
+        font-weight: 800;
+      }
+
+      .project-jump-desc {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .grid-panel {
+        position: absolute;
+        inset: 18px;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: rgba(8, 9, 18, 0.94);
+        box-shadow: var(--shadow);
+      }
+
+      .grid-projects {
+        display: flex;
+        gap: 8px;
+        padding: 0 18px 14px;
+        overflow-x: auto;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .grid-project-btn {
+        flex: 0 0 auto;
+        height: 36px;
+        padding: 0 12px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 12px;
+        transition:
+          border-color 160ms ease,
+          background 160ms ease;
+      }
+
+      .grid-project-btn:hover,
+      .grid-project-btn.is-active {
+        border-color: color-mix(in srgb, var(--accent) 70%, white);
+        background: var(--accent);
+        color: white;
+      }
+
+      .grid-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 14px;
+        padding: 18px;
+        overflow: auto;
+      }
+
+      .grid-card {
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        text-align: left;
+        transition:
+          border-color 160ms ease,
+          transform 160ms ease;
+      }
+
+      .grid-card:hover {
+        border-color: color-mix(in srgb, var(--accent) 72%, white);
+        transform: translateY(-3px);
+      }
+
+      .grid-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+      }
+
+      .grid-card span {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 12px;
+        color: rgba(255, 255, 255, 0.72);
+        font-family: var(--font-en);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .lightbox {
+        display: grid;
+        place-items: center;
+      }
+
+      .lightbox-stage {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        width: min(1500px, calc(100vw - 38px));
+        height: min(92vh, 980px);
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 18px;
+        background: #050508;
+        box-shadow: var(--shadow);
+      }
+
+      .lightbox-canvas {
+        position: relative;
+        display: grid;
+        overflow: auto;
+        place-items: center;
+        padding: 18px;
+      }
+
+      .lightbox-canvas img {
+        display: block;
+        width: min(100%, 1420px);
+        height: auto;
+        transform: scale(var(--zoom, 1));
+        transform-origin: center top;
+        transition: transform 120ms ease;
+      }
+
+      .lightbox-controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .pager {
+        display: flex;
+        gap: 8px;
+      }
+
+      .zoom-control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--muted);
+        font-family: var(--font-en);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .zoom-control input {
+        accent-color: var(--accent);
+        width: min(210px, 28vw);
+      }
+
+      .lens {
+        position: fixed;
+        z-index: 100;
+        display: none;
+        width: 210px;
+        height: 210px;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        border-radius: 50%;
+        box-shadow:
+          0 0 0 1px rgba(0, 0, 0, 0.66),
+          0 20px 54px rgba(0, 0, 0, 0.55);
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+      }
+
+      body.focus-mode {
+        cursor: crosshair;
+      }
+
+      body.focus-mode .lens {
+        display: block;
+      }
+
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 88px;
+        z-index: 120;
+        padding: 10px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.72);
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 12px;
+        opacity: 0;
+        transform: translate(-50%, 8px);
+        transition:
+          opacity 160ms ease,
+          transform 160ms ease;
+        pointer-events: none;
+        backdrop-filter: blur(12px);
+      }
+
+      .toast.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      @keyframes enterUp {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 1100px) {
+        .topbar {
+          grid-template-columns: 1fr auto;
+          border-radius: 28px;
+        }
+
+        .status {
+          display: none;
+        }
+
+        .intro-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .project-rail,
+        .sheet-label {
+          display: none;
+        }
+
+        .prototype-shell {
+          grid-template-columns: 1fr;
+        }
+
+        .prototype-frame,
+        .prototype-frame iframe {
+          min-height: 520px;
+        }
+
+        .video-head {
+          display: grid;
+          align-items: start;
+        }
+
+        .video-desc {
+          max-width: none;
+          text-align: left;
+        }
+      }
+
+      @media (max-width: 720px) {
+        :root {
+          --topbar: 112px;
+        }
+
+        .topbar {
+          top: 10px;
+          grid-template-columns: 1fr;
+          gap: 10px;
+          width: calc(100vw - 20px);
+          padding: 10px;
+          border-radius: 22px;
+        }
+
+        .brand {
+          padding-left: 0;
+        }
+
+        .brand-mark {
+          width: 38px;
+          height: 38px;
+          flex-basis: 38px;
+        }
+
+        .tools {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          min-width: 0;
+          width: 100%;
+        }
+
+        .tool-btn,
+        .download-btn {
+          min-height: 38px;
+          padding: 0 8px;
+          font-size: 10px;
+        }
+
+        .viewer {
+          padding-top: calc(var(--topbar) + 34px);
+        }
+
+        .intro-sheet {
+          min-height: auto;
+          padding: 36px 12px 28px;
+        }
+
+        .intro-inner {
+          width: 100%;
+        }
+
+        .intro-desc {
+          font-size: 14px;
+        }
+
+        .sheet {
+          min-height: auto;
+          padding: 10px 8px 42px;
+        }
+
+        .prototype-sheet {
+          padding: 10px 8px 42px;
+        }
+
+        .prototype-shell {
+          padding: 16px;
+        }
+
+        .prototype-frame,
+        .prototype-frame iframe {
+          min-height: 420px;
+        }
+
+        .video-sheet {
+          padding: 10px 8px 42px;
+        }
+
+        .video-shell {
+          padding: 14px;
+        }
+
+        .page-badge,
+        .open-badge {
+          display: none;
+        }
+
+        .bottom-strip {
+          bottom: 8px;
+          width: calc(100vw - 18px);
+          border-radius: 18px;
+        }
+
+        .thumb-btn {
+          flex-basis: 44px;
+          height: 30px;
+        }
+
+        .drawer-panel,
+        .grid-panel {
+          inset: 10px;
+          width: auto;
+          border-radius: 16px;
+        }
+
+        .grid-list {
+          grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+          gap: 10px;
+          padding: 12px;
+        }
+
+        .lightbox-stage {
+          width: calc(100vw - 18px);
+          height: calc(100vh - 18px);
+          border-radius: 14px;
+        }
+
+        .zoom-control {
+          display: none;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="返回作品集开头">
+        <span class="brand-mark">XR</span>
+        <span class="brand-text">
+          <span class="brand-title">Xue Ruixuan Portfolio</span>
+          <span class="brand-subtitle">VX：xuanshibaba / 手机号：13846125758</span>
+        </span>
+      </a>
+      <div class="status" aria-live="polite">
+        <p class="status-kicker">Now Viewing</p>
+        <p class="status-title" id="currentProject">PORTFOLIO / 封面与目录</p>
+      </div>
+      <nav class="tools" aria-label="作品集工具">
+        <button class="tool-btn" id="indexBtn" type="button">Index</button>
+        <button class="tool-btn" id="focusBtn" type="button">Focus</button>
+        <button class="tool-btn" id="gridBtn" type="button">Grid</button>
+        <a
+          class="download-btn"
+          href="portfolio-single-file-under-20m.html"
+          download
+        >
+          PDF
+        </a>
+      </nav>
+    </header>
+
+    <aside class="project-rail" id="projectRail" aria-label="项目快捷导航"></aside>
+
+    <main class="viewer" id="top">
+      <div id="pageMount"></div>
+    </main>
+
+    <div class="bottom-strip" id="bottomStrip" aria-label="页面缩略图导航"></div>
+
+    <section class="project-drawer" id="projectDrawer" aria-hidden="true">
+      <div class="drawer-backdrop" data-close="drawer"></div>
+      <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="作品集目录">
+        <div class="panel-head">
+          <h2 class="panel-title">Project Index</h2>
+          <button class="icon-btn" data-close="drawer" type="button" aria-label="关闭目录">×</button>
+        </div>
+        <div class="project-list" id="projectList"></div>
+      </div>
+    </section>
+
+    <section class="grid-overlay" id="gridOverlay" aria-hidden="true">
+      <div class="overlay-backdrop" data-close="grid"></div>
+      <div class="grid-panel" role="dialog" aria-modal="true" aria-label="全部页面网格">
+        <div class="overlay-head">
+          <h2 class="overlay-title">All Pages</h2>
+          <button class="icon-btn" data-close="grid" type="button" aria-label="关闭网格">×</button>
+        </div>
+        <div class="grid-projects" id="gridProjects"></div>
+        <div class="grid-list" id="gridList"></div>
+      </div>
+    </section>
+
+    <section class="lightbox" id="lightbox" aria-hidden="true">
+      <div class="lightbox-backdrop" data-close="lightbox"></div>
+      <div class="lightbox-stage" role="dialog" aria-modal="true" aria-label="页面大图查看">
+        <div class="lightbox-head">
+          <h2 class="lightbox-title" id="lightboxTitle">Page 01</h2>
+          <button class="icon-btn" data-close="lightbox" type="button" aria-label="关闭大图">×</button>
+        </div>
+        <div class="lightbox-canvas" id="lightboxCanvas">
+          <img id="lightboxImage" src="" alt="" />
+        </div>
+        <div class="lightbox-controls">
+          <div class="pager">
+            <button class="tool-btn" id="prevPageBtn" type="button">Prev</button>
+            <button class="tool-btn" id="nextPageBtn" type="button">Next</button>
+          </div>
+          <label class="zoom-control">
+            Zoom
+            <input id="zoomRange" type="range" min="1" max="2.4" value="1" step="0.1" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <div class="lens" id="lens" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      const pageCount = 63;
+      const projects = [
+        {
+          id: "cover",
+          number: "00",
+          title: "PORTFOLIO",
+          subtitle: "封面 / 个人档案 / 目录",
+          start: 1,
+          end: 3,
+          accent: "#0718ff",
+        },
+        {
+          id: "confluence",
+          number: "01",
+          title: "汇 CONFLUENCE",
+          subtitle: "大连平面设计协会换届活动",
+          start: 4,
+          end: 16,
+          accent: "#0718ff",
+        },
+        {
+          id: "gesar",
+          number: "02",
+          title: "格萨尔王传",
+          subtitle: "视觉小说 / 传统文化数字转译",
+          start: 17,
+          end: 23,
+          accent: "#ff2d2d",
+        },
+        {
+          id: "kuangxi",
+          number: "03",
+          title: "矿息 KUANGXI",
+          subtitle: "煤精雕刻香薰文创产品",
+          start: 24,
+          end: 39,
+          accent: "#f0f2e8",
+        },
+        {
+          id: "present",
+          number: "04",
+          title: "致现在 PRESENT",
+          subtitle: "DPU 2026 毕业展视觉系统",
+          start: 40,
+          end: 43,
+          accent: "#29d9ff",
+        },
+        {
+          id: "onecm",
+          number: "05",
+          title: "1CM 不止是边界",
+          subtitle: "大连众益市场改造计划",
+          start: 44,
+          end: 59,
+          accent: "#19d58c",
+        },
+        {
+          id: "cherry",
+          number: "06",
+          title: "樱桃树下",
+          subtitle: "社群活动主视觉",
+          start: 60,
+          end: 60,
+          accent: "#13c767",
+        },
+        {
+          id: "meeting",
+          number: "07",
+          title: "邂逅 - 千万分之一的你",
+          subtitle: "社群活动主视觉",
+          start: 61,
+          end: 61,
+          accent: "#0c22ff",
+        },
+        {
+          id: "cortis",
+          number: "08",
+          title: "首尔应援主视觉",
+          subtitle: "Put Your Phone Down Birthday Party",
+          start: 62,
+          end: 62,
+          accent: "#d7ff2f",
+        },
+        {
+          id: "thanks",
+          number: "09",
+          title: "THANKS",
+          subtitle: "结尾页",
+          start: 63,
+          end: 63,
+          accent: "#0718ff",
+        },
+      ];
+
+      const state = {
+        activePage: 1,
+        activeProject: projects[0],
+        lightboxPage: 1,
+        zoom: 1,
+        gridFilter: "all",
+      };
+      const prototypeUrl = "assets/prototypes/gesar-interactive-netlify.html";
+      const oneCmVideoUrl = "assets/videos-web/1cm-between.mp4";
+      const presentVideoUrl = "assets/videos-web/present-1920x450.mp4";
+      const cherryVideoUrl = "assets/videos-web/cherry-tree.mp4";
+
+      const $ = (selector) => document.querySelector(selector);
+      const $$ = (selector) => Array.from(document.querySelectorAll(selector));
+      const pad = (number) => String(number).padStart(2, "0");
+      const srcFor = (page, kind = "preview") => {
+        const folder =
+          kind === "thumb" ? "pdf-thumbs" : "pdf-previews";
+        return `assets/${folder}/page-${pad(page)}.webp`;
+      };
+      const projectForPage = (page) =>
+        projects.find((project) => page >= project.start && page <= project.end) || projects[0];
+
+      const pageMount = $("#pageMount");
+      const rail = $("#projectRail");
+      const projectList = $("#projectList");
+      const bottomStrip = $("#bottomStrip");
+      const gridProjects = $("#gridProjects");
+      const gridList = $("#gridList");
+      const currentProject = $("#currentProject");
+      const progress = $("#scrollProgress");
+      const drawer = $("#projectDrawer");
+      const gridOverlay = $("#gridOverlay");
+      const lightbox = $("#lightbox");
+      const lightboxImage = $("#lightboxImage");
+      const lightboxTitle = $("#lightboxTitle");
+      const lightboxCanvas = $("#lightboxCanvas");
+      const zoomRange = $("#zoomRange");
+      const focusBtn = $("#focusBtn");
+      const lens = $("#lens");
+      const toast = $("#toast");
+
+      function createPrototypeSection() {
+        const section = document.createElement("section");
+        section.className = "prototype-sheet";
+        section.id = "gesar-prototype";
+        section.innerHTML = `
+          <article class="prototype-shell" aria-label="格萨尔王传交互原型体验页">
+            <div class="prototype-copy">
+              <p class="prototype-kicker">Interactive Prototype / Try It</p>
+              <h2 class="prototype-title">
+                格萨尔王传<br />
+                <span>交互原型体验</span>
+              </h2>
+              <p class="prototype-desc">
+                这一页嵌入的是《格萨尔王传》真实交互原型。浏览者可以直接在右侧区域体验，也可以打开新页面全屏试玩。
+              </p>
+              <div class="prototype-actions">
+                <a class="primary-btn" href="${prototypeUrl}" target="_blank" rel="noopener">打开交互原型</a>
+                <a class="ghost-btn" href="#page-19">继续看作品集</a>
+              </div>
+              <p class="prototype-note">
+                提示：真实交互原型已拆分为外部资源，Netlify 首次加载可能需要等待几秒。
+              </p>
+            </div>
+            <div class="prototype-frame">
+              <iframe
+                src="${prototypeUrl}"
+                title="格萨尔王传交互原型"
+                loading="lazy"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </article>
+        `;
+        return section;
+      }
+
+      function createPresentVideoSection() {
+        const section = document.createElement("section");
+        section.className = "video-sheet";
+        section.id = "present-video";
+        section.innerHTML = `
+          <article class="video-shell is-present" aria-label="致现在动态分视觉视频">
+            <div class="video-head">
+              <div>
+                <p class="video-kicker">Motion Visual / To The Present</p>
+                <h2 class="video-title">致现在<br />动态分视觉</h2>
+              </div>
+              <p class="video-desc">
+                翻到这一页后视频会自动静音播放，用于展示毕业展视觉系统的动态延展。需要声音时可在播放器里手动取消静音。
+              </p>
+            </div>
+            <video
+              class="video-player is-wide autoplay-video"
+              controls
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="${srcFor(41)}"
+            >
+              <source src="${presentVideoUrl}" type="video/mp4" />
+              当前浏览器不支持视频播放，请更换浏览器查看。
+            </video>
+          </article>
+        `;
+        return section;
+      }
+
+      function createVideoSection() {
+        const section = document.createElement("section");
+        section.className = "video-sheet";
+        section.id = "onecm-video";
+        section.innerHTML = `
+          <article class="video-shell" aria-label="1CM 项目视频">
+            <div class="video-head">
+              <div>
+                <p class="video-kicker">Project Video / 1CM</p>
+                <h2 class="video-title">1CM 不止是边界<br />项目动态视频</h2>
+              </div>
+              <p class="video-desc">
+                这一段视频展示“1CM 不止是边界”项目的动态呈现与场景氛围，建议在第 45 页项目背景后直接观看。
+              </p>
+            </div>
+            <video
+              class="video-player"
+              controls
+              playsinline
+              preload="metadata"
+              poster="${srcFor(45)}"
+            >
+              <source src="${oneCmVideoUrl}" type="video/mp4" />
+              当前浏览器不支持视频播放，请点击下载或更换浏览器查看。
+            </video>
+          </article>
+        `;
+        return section;
+      }
+
+      function createCherryVideoSection() {
+        const section = document.createElement("section");
+        section.className = "video-sheet";
+        section.id = "cherry-video";
+        section.innerHTML = `
+          <article class="video-shell is-cherry" aria-label="樱桃树下项目视频">
+            <div class="video-head">
+              <div>
+                <p class="video-kicker">Project Video / Cherry Tree</p>
+                <h2 class="video-title">樱桃树下<br />项目动态视频</h2>
+              </div>
+              <p class="video-desc">
+                这一段视频放在“樱桃树下”项目页之后，用于补充展示活动主视觉的动态呈现与氛围延展。
+              </p>
+            </div>
+            <video
+              class="video-player"
+              controls
+              playsinline
+              preload="metadata"
+              poster="${srcFor(60)}"
+            >
+              <source src="${cherryVideoUrl}" type="video/mp4" />
+              当前浏览器不支持视频播放，请更换浏览器查看。
+            </video>
+          </article>
+        `;
+        return section;
+      }
+
+      function renderViewer() {
+        const fragment = document.createDocumentFragment();
+
+        for (let page = 1; page <= pageCount; page += 1) {
+          const project = projectForPage(page);
+          const section = document.createElement("section");
+          section.className = "sheet";
+          section.id = `page-${pad(page)}`;
+          section.dataset.page = String(page);
+          section.dataset.project = project.id;
+          section.style.setProperty("--accent", project.accent);
+          section.innerHTML = `
+            <aside class="sheet-label">
+              <span>${project.number} / ${pad(page)}</span>
+              <strong>${project.title}</strong>
+              <span>${project.subtitle}</span>
+            </aside>
+            <article class="page-shell" tabindex="0" aria-label="打开第 ${pad(page)} 页大图">
+              <span class="page-badge">Page ${pad(page)}</span>
+              <img
+                class="pdf-img"
+                src="${srcFor(page)}"
+                data-full="${srcFor(page, "full")}"
+                width="1600"
+                height="900"
+                loading="${page <= 2 ? "eager" : "lazy"}"
+                decoding="async"
+                alt="${project.title} 第 ${pad(page)} 页"
+              />
+              <button class="open-badge" type="button" data-open-page="${page}">Open</button>
+            </article>
+          `;
+          fragment.appendChild(section);
+
+          if (page === 18) {
+            fragment.appendChild(createPrototypeSection());
+          }
+
+          if (page === 41) {
+            fragment.appendChild(createPresentVideoSection());
+          }
+
+          if (page === 45) {
+            fragment.appendChild(createVideoSection());
+          }
+
+          if (page === 60) {
+            fragment.appendChild(createCherryVideoSection());
+          }
+        }
+
+        pageMount.appendChild(fragment);
+      }
+
+      function renderNavigation() {
+        projects.forEach((project) => {
+          const railButton = document.createElement("button");
+          railButton.className = "rail-btn";
+          railButton.type = "button";
+          railButton.dataset.project = project.id;
+          railButton.style.setProperty("--accent", project.accent);
+          railButton.innerHTML = `${project.number}<span>${project.title}</span>`;
+          railButton.addEventListener("click", () => scrollToPage(project.start));
+          rail.appendChild(railButton);
+
+          const jump = document.createElement("button");
+          jump.className = "project-jump";
+          jump.type = "button";
+          jump.dataset.project = project.id;
+          jump.style.setProperty("--accent", project.accent);
+          jump.innerHTML = `
+            <span class="project-jump-num">${project.number}</span>
+            <span>
+              <span class="project-jump-title">${project.title}</span>
+              <span class="project-jump-desc">${project.subtitle}<br />Pages ${pad(project.start)}-${pad(project.end)}</span>
+            </span>
+          `;
+          jump.addEventListener("click", () => {
+            closeDrawer();
+            scrollToPage(project.start);
+          });
+          projectList.appendChild(jump);
+        });
+
+        for (let page = 1; page <= pageCount; page += 1) {
+          const thumb = document.createElement("button");
+          thumb.className = "thumb-btn";
+          thumb.type = "button";
+          thumb.dataset.page = pad(page);
+          thumb.innerHTML = `<img src="${srcFor(page, "thumb")}" loading="lazy" alt="第 ${pad(page)} 页缩略图" />`;
+          thumb.addEventListener("click", () => scrollToPage(page));
+          bottomStrip.appendChild(thumb);
+        }
+      }
+
+      function renderGrid() {
+        const all = document.createElement("button");
+        all.className = "grid-project-btn is-active";
+        all.type = "button";
+        all.dataset.project = "all";
+        all.textContent = "All";
+        all.addEventListener("click", () => setGridFilter("all"));
+        gridProjects.appendChild(all);
+
+        projects.forEach((project) => {
+          const button = document.createElement("button");
+          button.className = "grid-project-btn";
+          button.type = "button";
+          button.dataset.project = project.id;
+          button.textContent = `${project.number} ${project.title}`;
+          button.addEventListener("click", () => setGridFilter(project.id));
+          gridProjects.appendChild(button);
+        });
+
+        updateGridCards();
+      }
+
+      function updateGridCards() {
+        gridList.innerHTML = "";
+        const fragment = document.createDocumentFragment();
+
+        for (let page = 1; page <= pageCount; page += 1) {
+          const project = projectForPage(page);
+          if (state.gridFilter !== "all" && project.id !== state.gridFilter) continue;
+
+          const card = document.createElement("button");
+          card.className = "grid-card";
+          card.type = "button";
+          card.style.setProperty("--accent", project.accent);
+          card.innerHTML = `
+            <img src="${srcFor(page, "thumb")}" loading="lazy" alt="${project.title} 第 ${pad(page)} 页" />
+            <span><b>Page ${pad(page)}</b><em>${project.number}</em></span>
+          `;
+          card.addEventListener("click", () => {
+            closeGrid();
+            scrollToPage(page);
+          });
+          fragment.appendChild(card);
+        }
+
+        gridList.appendChild(fragment);
+      }
+
+      function setGridFilter(projectId) {
+        state.gridFilter = projectId;
+        $$(".grid-project-btn").forEach((button) => {
+          button.classList.toggle("is-active", button.dataset.project === projectId);
+        });
+        updateGridCards();
+      }
+
+      function scrollToPage(page) {
+        const target = $(`#page-${pad(page)}`);
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function updateActive(page) {
+        state.activePage = page;
+        state.activeProject = projectForPage(page);
+        document.documentElement.style.setProperty("--accent", state.activeProject.accent);
+        currentProject.textContent = `${state.activeProject.title} / Page ${pad(page)}`;
+
+        $$(".rail-btn").forEach((button) => {
+          button.classList.toggle("is-active", button.dataset.project === state.activeProject.id);
+        });
+
+        $$(".project-jump").forEach((button) => {
+          button.classList.toggle("is-active", button.dataset.project === state.activeProject.id);
+        });
+
+        $$(".thumb-btn").forEach((button) => {
+          const isActive = button.dataset.page === pad(page);
+          button.classList.toggle("is-active", isActive);
+          if (isActive) {
+            button.scrollIntoView({ block: "nearest", inline: "center" });
+          }
+        });
+      }
+
+      function observePages() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const page = Number(entry.target.dataset.page);
+                entry.target.classList.add("is-visible");
+                updateActive(page);
+              }
+            });
+          },
+          {
+            threshold: 0.46,
+            rootMargin: "-12% 0px -36% 0px",
+          },
+        );
+
+        $$(".sheet").forEach((section) => observer.observe(section));
+      }
+
+      function observeAutoPlayVideos() {
+        const videos = $$(".autoplay-video");
+        if (!videos.length) return;
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              const video = entry.target;
+              if (entry.isIntersecting) {
+                video.muted = true;
+                video.play().catch(() => {
+                  showToast("浏览器阻止了自动播放，请点击视频播放");
+                });
+              } else {
+                video.pause();
+              }
+            });
+          },
+          {
+            threshold: 0.62,
+            rootMargin: "-8% 0px -18% 0px",
+          },
+        );
+
+        videos.forEach((video) => observer.observe(video));
+      }
+
+      function updateProgress() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+        progress.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+      }
+
+      function openDrawer() {
+        drawer.classList.add("is-open");
+        drawer.setAttribute("aria-hidden", "false");
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+      }
+
+      function openGrid() {
+        gridOverlay.classList.add("is-open");
+        gridOverlay.setAttribute("aria-hidden", "false");
+      }
+
+      function closeGrid() {
+        gridOverlay.classList.remove("is-open");
+        gridOverlay.setAttribute("aria-hidden", "true");
+      }
+
+      function openLightbox(page) {
+        state.lightboxPage = Math.min(pageCount, Math.max(1, page));
+        state.zoom = 1;
+        zoomRange.value = "1";
+        renderLightbox();
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.classList.add("no-scroll");
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("no-scroll");
+      }
+
+      function renderLightbox() {
+        const page = state.lightboxPage;
+        const project = projectForPage(page);
+        lightboxImage.src = srcFor(page, "full");
+        lightboxImage.alt = `${project.title} 第 ${pad(page)} 页大图`;
+        lightboxTitle.textContent = `${project.title} / Page ${pad(page)}`;
+        lightboxCanvas.style.setProperty("--zoom", state.zoom);
+        lightboxCanvas.scrollTo({ top: 0, left: 0 });
+      }
+
+      function stepLightbox(delta) {
+        state.lightboxPage = Math.min(pageCount, Math.max(1, state.lightboxPage + delta));
+        renderLightbox();
+      }
+
+      function toggleFocusMode() {
+        const active = document.body.classList.toggle("focus-mode");
+        focusBtn.classList.toggle("is-active", active);
+        showToast(active ? "Focus mode on: 鼠标悬停页面可局部放大" : "Focus mode off");
+        if (!active) lens.style.display = "";
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove("is-visible"), 1600);
+      }
+
+      function bindEvents() {
+        $("#indexBtn").addEventListener("click", openDrawer);
+        $("#gridBtn").addEventListener("click", openGrid);
+        focusBtn.addEventListener("click", toggleFocusMode);
+        $("#prevPageBtn").addEventListener("click", () => stepLightbox(-1));
+        $("#nextPageBtn").addEventListener("click", () => stepLightbox(1));
+        zoomRange.addEventListener("input", (event) => {
+          state.zoom = Number(event.target.value);
+          lightboxCanvas.style.setProperty("--zoom", state.zoom);
+        });
+
+        document.addEventListener("click", (event) => {
+          const openButton = event.target.closest("[data-open-page]");
+          if (openButton) {
+            event.stopPropagation();
+            openLightbox(Number(openButton.dataset.openPage));
+            return;
+          }
+
+          const shell = event.target.closest(".page-shell");
+          if (shell && !event.target.closest("button")) {
+            const page = Number(shell.closest(".sheet").dataset.page);
+            openLightbox(page);
+            return;
+          }
+
+          const closeTarget = event.target.closest("[data-close]");
+          if (!closeTarget) return;
+          const target = closeTarget.dataset.close;
+          if (target === "drawer") closeDrawer();
+          if (target === "grid") closeGrid();
+          if (target === "lightbox") closeLightbox();
+        });
+
+        document.addEventListener("keydown", (event) => {
+          const lightboxOpen = lightbox.classList.contains("is-open");
+          if (event.key === "Escape") {
+            closeDrawer();
+            closeGrid();
+            closeLightbox();
+            return;
+          }
+          if (lightboxOpen) {
+            if (event.key === "ArrowLeft") stepLightbox(-1);
+            if (event.key === "ArrowRight") stepLightbox(1);
+            return;
+          }
+          if (event.key === "ArrowDown" || event.key === "PageDown" || event.key === "ArrowRight") {
+            event.preventDefault();
+            scrollToPage(Math.min(pageCount, state.activePage + 1));
+          }
+          if (event.key === "ArrowUp" || event.key === "PageUp" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            scrollToPage(Math.max(1, state.activePage - 1));
+          }
+        });
+
+        window.addEventListener("scroll", updateProgress, { passive: true });
+
+        document.addEventListener(
+          "mousemove",
+          (event) => {
+            if (!document.body.classList.contains("focus-mode")) return;
+            const img = event.target.closest(".pdf-img");
+            if (!img) {
+              lens.style.opacity = "0";
+              return;
+            }
+            const rect = img.getBoundingClientRect();
+            const x = event.clientX - rect.left;
+            const y = event.clientY - rect.top;
+            const scale = 2.05;
+            lens.style.opacity = "1";
+            lens.style.left = `${event.clientX}px`;
+            lens.style.top = `${event.clientY}px`;
+            lens.style.backgroundImage = `url(${img.dataset.full})`;
+            lens.style.backgroundRepeat = "no-repeat";
+            lens.style.backgroundSize = `${rect.width * scale}px ${rect.height * scale}px`;
+            lens.style.backgroundPosition = `${90 - x * scale}px ${90 - y * scale}px`;
+          },
+          { passive: true },
+        );
+      }
+
+      renderViewer();
+      renderNavigation();
+      renderGrid();
+      bindEvents();
+      observePages();
+      observeAutoPlayVideos();
+      updateActive(1);
+      updateProgress();
+    </script>
+  </body>
+</html>
